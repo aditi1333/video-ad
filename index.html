@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KUUALITY | Tanker Platform</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5f6fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            width: 220px;
+            max-width: 80%;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #30234d;
+            font-size: 28px;
+            margin: 10px 0 25px;
+            letter-spacing: 1px;
+        }
+
+        video {
+            width: 100%;
+            max-height: 75vh;
+            border-radius: 12px;
+            background: #000;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img
+            src="logo.webp"
+            alt="KUUALITY Innovative Engineering"
+            class="logo"
+        >
+
+        <h1>Tanker Platform</h1>
+
+        <video
+            id="adVideo"
+            autoplay
+            playsinline
+            controls
+            preload="auto"
+        >
+            <source src="video.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+    <script>
+
+        const video = document.getElementById("adVideo");
+
+        async function startVideo() {
+
+            // First attempt: autoplay with sound
+            video.muted = false;
+
+            try {
+
+                await video.play();
+
+                console.log("Video playing with sound!");
+
+            } catch (error) {
+
+                console.log("Sound autoplay blocked:", error);
+
+                // Fallback: mute the video
+                video.muted = true;
+
+                try {
+
+                    await video.play();
+
+                    console.log("Video playing in muted mode!");
+
+                } catch (mutedError) {
+
+                    console.log("Muted autoplay also blocked:", mutedError);
+
+                }
+            }
+        }
+
+        // Start playback
+        startVideo();
+
+    </script>
+
+</body>
+</html>
