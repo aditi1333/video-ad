@@ -4,83 +4,53 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>KUUALITY | Tanker Platform</title>
 
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #f5f6fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: Arial, sans-serif;
-            padding: 20px;
-        }
-
-        .container {
+        html, body {
             width: 100%;
-            max-width: 950px;
-            text-align: center;
-            background: white;
-            padding: 30px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            background: #000;
+            overflow: hidden;
         }
 
-       
-
-        h1 {
-            color: #30234d;
-            font-size: 28px;
-            margin: 10px 0 25px;
-            letter-spacing: 1px;
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         video {
+            display: block;
             width: 100%;
-            max-height: 75vh;
-            border-radius: 12px;
+            height: 100%;
+            object-fit: contain;
             background: #000;
         }
 
-        @media (max-width: 600px) {
-            .container {
-                padding: 15px;
-            }
-
-            h1 {
-                font-size: 22px;
-            }
-        }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
-
-     
-
-        <h1>Tanker Platform</h1>
-
-        <video
-            id="adVideo"
-            autoplay
-            playsinline
-            controls
-            preload="auto"
-        >
-            <source src="video.mp4" type="video/mp4">
-        </video>
-
-    </div>
+    <video
+        id="adVideo"
+        autoplay
+        playsinline
+        controls
+        preload="auto"
+    >
+        <source src="video.mp4" type="video/mp4">
+    </video>
 
     <script>
 
@@ -94,31 +64,26 @@
             try {
 
                 await video.play();
-
-                console.log("Video playing with sound!");
+                console.log("Playing with sound");
 
             } catch (error) {
 
-                console.log("Sound autoplay blocked:", error);
-
-                // Fallback: mute the video
+                // Fallback: muted autoplay
                 video.muted = true;
 
                 try {
 
                     await video.play();
-
-                    console.log("Video playing in muted mode!");
+                    console.log("Playing muted");
 
                 } catch (mutedError) {
 
-                    console.log("Muted autoplay also blocked:", mutedError);
+                    console.log("Autoplay blocked");
 
                 }
             }
         }
 
-        // Start playback
         startVideo();
 
     </script>
